@@ -489,6 +489,85 @@ body {
   border-radius: 4px;
 }
 
+/* Thin in-flow shop strip — sits below page content so it never covers controls. */
+.shop-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 8px 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 36px;
+}
+
+.shop-strip-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.shop-strip-links {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.shop-strip-links a {
+  color: #7dd3fc;
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.shop-strip-links a:focus-visible,
+.shop-strip-close:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.shop-strip-close {
+  appearance: none;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shop-strip-close:active { opacity: 0.75; }
+
+@media (max-width: 420px) {
+  .shop-strip {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .shop-strip-copy {
+    flex: 1 1 calc(100% - 40px);
+  }
+  .shop-strip-links {
+    order: 3;
+    width: 100%;
+    padding: 0 2px 2px;
+  }
+}
+
 .toast {
   position: fixed;
   left: 50%;
