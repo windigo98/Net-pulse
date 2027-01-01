@@ -1021,6 +1021,7 @@
   // Another tab/window of the app wrote history
   window.addEventListener('storage', (e) => {
     if (!e.key || e.key.startsWith('netpulse.')) onHistoryChanged();
+    if (e.key === SHOP_STRIP_KEY && shopStripDismissed()) hideShopStrip();
   });
 
   /** Published project site. Capital N matches the GitHub repo name. */
@@ -1109,6 +1110,46 @@
     });
   }
 
+  // Shop WingsCrew strip: dismiss hides it for ~30 days (localStorage).
+  const SHOP_STRIP_KEY = 'netpulse.shopStrip.dismissedAt';
+  const SHOP_STRIP_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function shopStripDismissed() {
+    try {
+      const raw = localStorage.getItem(SHOP_STRIP_KEY);
+      if (raw == null) return false;
+      const t = Number(raw);
+      if (!Number.isFinite(t)) return false;
+      return Date.now() - t < SHOP_STRIP_TTL_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  function hideShopStrip() {
+    const strip = document.getElementById('shopStrip');
+    if (strip) strip.hidden = true;
+  }
+
+  function initShopStrip() {
+    const strip = document.getElementById('shopStrip');
+    const close = document.getElementById('shopStripClose');
+    if (!strip || !close) return;
+    if (shopStripDismissed()) {
+      strip.hidden = true;
+      return;
+    }
+    strip.hidden = false;
+    close.addEventListener('click', () => {
+      hideShopStrip();
+      try {
+        localStorage.setItem(SHOP_STRIP_KEY, String(Date.now()));
+      } catch {
+        /* private mode — still hide for this visit */
+      }
+    });
+  }
+
   // Install hint for iOS / Android
   function updateInstallHint() {
     const isStandalone =
@@ -1161,6 +1202,7 @@
     ), 600);
   }
   wireShare();
+  initShopStrip();
   applyRoute();
   updateHistoryCount();
   renderHistory();
