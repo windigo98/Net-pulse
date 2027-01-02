@@ -218,4 +218,4 @@ Checks run entirely in your browser against public connectivity/CDN endpoints. N
 
 ## License
 
-Copyright (c) 2026 WingsCrew (windigo98). All rights reserved. The source is published for viewing only. See [LICENSE](LICENSE).
+Copyright (c) 2027 WingsCrew (windigo98). All rights reserved. The source is published for viewing only. See [LICENSE](LICENSE).
